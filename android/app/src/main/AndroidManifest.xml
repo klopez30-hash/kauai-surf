@@ -32,4 +32,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Tiny haptic ticks while scrubbing the graphs -->
+    <uses-permission android:name="android.permission.VIBRATE" />
 </manifest>

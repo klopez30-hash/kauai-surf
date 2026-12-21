@@ -75,3 +75,11 @@ export function satelliteUrl(s: Spot, sizePx = 480, spanDeg = 0.008): string {
   const bbox = [s.lon - hLon, s.lat - h, s.lon + hLon, s.lat + h].map((v) => v.toFixed(5)).join(',');
   return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${bbox}&bboxSR=4326&imageSR=3857&size=${sizePx},${sizePx}&format=jpg&f=image`;
 }
+
+/** Wide (2:1) satellite banner for the spot page, same ground scale as the square thumbnail. */
+export function satelliteWideUrl(s: Spot, wPx = 960, hPx = 480, spanLatDeg = 0.006): string {
+  const h = spanLatDeg / 2;
+  const hLon = (h * (wPx / hPx)) / Math.cos((s.lat * Math.PI) / 180);
+  const bbox = [s.lon - hLon, s.lat - h, s.lon + hLon, s.lat + h].map((v) => v.toFixed(5)).join(',');
+  return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${bbox}&bboxSR=4326&imageSR=3857&size=${wPx},${hPx}&format=jpg&f=image`;
+}

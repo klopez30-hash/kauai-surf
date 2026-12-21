@@ -70,3 +70,44 @@ test('HST helpers', () => {
   assert.equal(hstYmd(t), '20261220');
   assert.equal(new Date(parseHst('2026-12-21 02:16')).toISOString(), '2026-12-21T12:16:00.000Z');
 });
+
+import { sunTimes } from '../src/lib/sun.ts';
+import { rateSurf } from '../src/lib/rating.ts';
+
+test('sunrise/sunset at Hanalei match NWS (7:11 AM / 5:59 PM on 2026-12-21)', () => {
+  const day = hstMidnight(Date.parse('2026-12-21T22:00:00Z'));
+  const { rise, set } = sunTimes(day, 22.21, -159.50);
+  const mins = (t: number) => (t - day) / 60000;
+  assert.ok(Math.abs(mins(rise) - (7 * 60 + 11)) <= 3, `rise ${mins(rise)}`);
+  assert.ok(Math.abs(mins(set) - (17 * 60 + 59)) <= 3, `set ${mins(set)}`);
+});
+
+test('ratings: flat, onshore slop, clean groundswell', () => {
+  assert.equal(rateSurf(0.5, 8).label, 'Flat');
+  assert.equal(rateSurf(5, 9, 22, 0, 0).label, 'Poor'); // strong onshore
+  assert.equal(rateSurf(6, 14, 3, 0, 0).label, 'Epic'); // glassy 6ft groundswell
+  assert.ok(['Good', 'Epic'].includes(rateSurf(5, 13, 10, 180, 0).label)); // offshore
+});
+
+import { nights } from '../src/lib/sun.ts';
+test('night intervals are unique and cover pre-dawn', () => {
+  const d = hstMidnight(Date.parse('2026-12-21T22:00:00Z'));
+  const n = nights(d, d + 86400_000, 22.2, -159.5, hstMidnight);
+  assert.equal(n.length, 2);
+  assert.equal(n[0][0], d); // midnight → sunrise
+  assert.equal(new Set(n.map((x) => x[0])).size, n.length);
+});
+
+import { spread, project, ASPECT } from '../src/lib/mapLayout.ts';
+import { SPOTS } from '../src/data/spots.ts';
+test('map pins are always at least 28px apart (phone + desktop, island + zoomed)', () => {
+  for (const [w, zoom] of [[340, 1], [390, 1], [390, 2.2], [390, 2.6], [1100, 1], [1100, 2.8]]) {
+    const pts = spread(SPOTS.map((s) => project(s.lat, s.lon)), w, zoom);
+    const pxX = (w * zoom) / 100, pxY = ((w / ASPECT) * zoom) / 100;
+    for (let i = 0; i < pts.length; i++)
+      for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.hypot((pts[i].dx - pts[j].dx) * pxX, (pts[i].dy - pts[j].dy) * pxY);
+        assert.ok(d >= 27.5, `w=${w} z=${zoom}: ${SPOTS[i].name} / ${SPOTS[j].name} only ${d.toFixed(1)}px apart`);
+      }
+  }
+});

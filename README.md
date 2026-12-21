@@ -2,9 +2,12 @@
 
 Surf, wind and tides for every major break on Kauai, on your phone or computer.
 
-- **Spot list**: each break shows a satellite photo, the estimated surf size right now, the wind, and whether it's offshore or onshore.
-- **Spot page**: current surf and wind, plus three graphs you drag your finger across (or use arrow keys on): **tide** and **wind** for the next 3 days, and **surf** for the next 7 days.
-- The official NWS Honolulu surf forecast for each shore, nearby buoys, and the forecaster's discussion.
+- **Island map:** a satellite map of Kauai with a colored pin for every break. Tap a shore to zoom in, tap a pin to preview a spot, tap again to open it.
+- **Ratings:** every spot gets Flat / Poor / Fair / Good / Epic, based on wave size, swell period and wind direction against the break.
+- **Spot cards:** a satellite photo, current size, a 24-hour trend line, and wind marked offshore or onshore.
+- **Spot page:** everything follows one time cursor. Drag the 7-day surf, tide or wind graph (finger, mouse or arrow keys) and the whole page updates to that time: size, rating, wind, tide, and a compass dial showing swell and wind against the break.
+- **7-day strip:** tap a day to jump to its best hour.
+- **Also on the spot page:** the official NWS Honolulu forecast for each shore, nearby buoys, and the forecaster's discussion.
 
 ## Get the app
 

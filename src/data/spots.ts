@@ -22,6 +22,18 @@ export interface Spot {
   /** Size multiplier for spots that are known to run bigger/smaller than the model point. */
   factor?: number;
   blurb: string;
+  /** Live camera. Only add one after checking a live frame really shows this break (see RESEARCH.md). */
+  cam?: Cam;
+}
+
+export interface Cam {
+  name: string;
+  /** YouTube live video id, played inside the app. */
+  youtube: string;
+  /** The camera owner's page: fallback if the video id changes or the player is blocked. */
+  url: string;
+  /** What you can see, and where the break is in the picture. */
+  view: string;
 }
 
 const HANALEI = { id: '1611683', name: 'Hanalei Bay', harmonic: false };
@@ -49,10 +61,14 @@ export const SPOTS: Spot[] = [
   { id: 'wailua', name: 'Wailua', shore: 'East', lat: 22.0475, lon: -159.3335, faces: 90, model: [22.05, -159.325], tide: NAWILIWILI, wind: NAWILIWILI_WIND,
     blurb: 'River-mouth sandbars and reef near Wailua Beach.' },
   { id: 'kalapaki', name: 'Kalapaki', shore: 'East', lat: 21.959, lon: -159.3495, faces: 140, model: [21.955, -159.345], tide: NAWILIWILI, wind: NAWILIWILI_WIND, factor: 0.7,
-    blurb: 'Sheltered bay in Nawiliwili harbor. Small, mellow, good for learning.' },
+    blurb: 'Sheltered bay in Nawiliwili harbor. Small, mellow, good for learning.',
+    cam: { name: 'Royal Sonesta Kauai', youtube: 'YAJx8kQfpDo', url: 'https://www.ozolio.com/explore/IDWX000000A6',
+      view: 'Looks over Kalapaki Bay from the resort. The camera moves, so it may show the whole bay or zoom in on part of it.' } },
   // South Shore
-  { id: 'pks', name: "PK's", shore: 'South', lat: 21.8735, lon: -159.4575, faces: 180, model: [21.865, -159.46], tide: PORT_ALLEN,
-    blurb: 'Right-hand reef off Prince Kuhio Park. The classic Poipu summer wave.' },
+  { id: 'pks', name: "PK's", shore: 'South', lat: 21.8801, lon: -159.4765, faces: 180, model: [21.87, -159.475], tide: PORT_ALLEN,
+    blurb: 'Right-hand reef off Prince Kuhio Park. The classic Poipu summer wave.',
+    cam: { name: 'Lawai Beach Resort', youtube: 'wTLnC0o0UJ0', url: 'https://www.youtube.com/channel/UCdz7UmkCvw3GlZTxHRR6Pyw/live',
+      view: "Wide view across Lawai Road to the reef. PK's breaks left of center, just right of the Beach House point." } },
   { id: 'brenneckes', name: "Brennecke's", shore: 'South', lat: 21.8728, lon: -159.4513, faces: 180, model: [21.865, -159.45], tide: PORT_ALLEN, factor: 0.8,
     blurb: 'Shorebreak next to Poipu Beach Park. Bodyboard and bodysurf spot.' },
   { id: 'shipwrecks', name: 'Shipwrecks', shore: 'South', lat: 21.8718, lon: -159.4385, faces: 170, model: [21.865, -159.435], tide: PORT_ALLEN,

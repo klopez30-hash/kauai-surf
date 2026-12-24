@@ -38,4 +38,8 @@ for (const x of b) console.log(`   buoy ${x.name}: ${x.status} ${x.hsFt ? x.hsFt
 check(b.some((x) => x.status === 'live'), 'at least one live buoy');
 const n = await getNwsKauai();
 check(!!n.shores.North?.length, `NWS Kauai: ${n.columns.join(' | ')} North=${n.shores.North?.join(' ')}`);
+await Promise.all(SPOTS.filter((s) => s.cam).map(async (s) => {
+  const html = await (await fetch(`https://www.youtube.com/watch?v=${s.cam!.youtube}`)).text();
+  check(html.includes('"isLiveNow":true') && html.includes('"playableInEmbed":true'), `${s.name}: camera "${s.cam!.name}" is live and embeddable`);
+}));
 process.exit(failed ? 1 : 0);

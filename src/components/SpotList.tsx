@@ -143,7 +143,7 @@ export default function SpotList({ open, refreshKey }: { open: (id: string) => v
                   <span className="card-shade" />
                   <span className="card-title">
                     <b>{r.spot.name}</b>
-                    <small>{r.spot.shore} Shore · faces {compass(r.spot.faces)}</small>
+                    <small>{r.spot.shore} Shore · faces {compass(r.spot.faces)}{r.spot.cam && " · 🎥 Live cam"}</small>
                   </span>
                   {r.rating && <span className="card-rating"><RatingChip r={r.rating} /></span>}
                 </div>

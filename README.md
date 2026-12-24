@@ -7,6 +7,7 @@ Surf, wind and tides for every major break on Kauai, on your phone or computer.
 - **Spot cards:** a satellite photo, current size, a 24-hour trend line, and wind marked offshore or onshore.
 - **Spot page:** everything follows one time cursor. Drag the 7-day surf, tide or wind graph (finger, mouse or arrow keys) and the whole page updates to that time: size, rating, wind, tide, and a compass dial showing swell and wind against the break.
 - **7-day strip:** tap a day to jump to its best hour.
+- **Live cameras:** PK's and Kalapaki have a live video of the break on their spot page.
 - **Also on the spot page:** the official NWS Honolulu forecast for each shore, nearby buoys, and the forecaster's discussion.
 
 ## Get the app

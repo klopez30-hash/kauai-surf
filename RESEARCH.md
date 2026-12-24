@@ -70,6 +70,28 @@ Three rounds of research, checked live on 2026-12-21. Every endpoint below retur
     - **iPhone:** Apple doesn't allow sideloading from GitHub without a paid developer account (TestFlight/App Store). iPhone users install the web version from GitHub Pages via "Add to Home Screen".
 
 
+## Live cameras (checked 2026-12-22, about 8:30 am HST)
+
+A camera goes in the app only if a live frame, compared with satellite imagery, shows the break itself.
+
+| Camera | Verdict |
+|---|---|
+| Lawai Beach Resort (YouTube) | **Used for PK's.** Live. Faces the reef just right of the Beach House |
+| Royal Sonesta Kauai (Ozolio / YouTube) | **Used for Kalapaki.** Live. Moves between views of the bay; surfers visible |
+| Hanalei Bay Resort (HDOnTap) | Offline. Last image is from 2026-10-29; HDOnTap staff blame hurricane damage. Also blocks embedding. Recheck later for The Bowl |
+| Kuhio Shores (Angelcam) | Aimed at PK's, but stuck on "Connecting to camera" |
+| Brennecke's Beach Broiler (Angelcam) | Live, but faces the Poipu Beach sandbar, not Brennecke's Beach. Embedding only allowed on their site |
+| Sheraton Kauai (Ozolio) | Live, but shows Kiahuna Beach. None of our breaks are identifiable |
+| Poipu Beach (EarthCam) | Not live: played an archived clip from 2021 |
+| Hanalei Colony Resort (Ozolio) | About 2 km from Tunnels, around the point |
+| Holly's Kauai Condo, Princeville (ipcamlive) | Live, but open ocean below a cliff. Not confirmed as Hideaways |
+| Poipu Bay Golf Course (YouTube) | Golf course only |
+
+No camera found for Pine Trees, Waikoko, Kalihiwai, Kealia, Wailua, Shipwrecks, Pakalas, Kekaha or Polihale.
+PK's pin was corrected on 2026-12-23 from 21.8735, -159.4575 (off Poipu Beach) to 21.8801, -159.4765 (the reef right of the Beach House), with wave-model cell 21.87, -159.475.
+
+Surfline's site blocks automated checks, so its cameras were not verified.
+
 ## Bottom line
 
 **No API key is needed for any of the data.** Everything comes from free government or university sources. The one optional key is a free Esri key for satellite imagery in production.

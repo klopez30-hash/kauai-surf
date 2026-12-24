@@ -12,6 +12,7 @@ import { nights, sunTimes } from '../lib/sun.ts';
 import { ago, fmtDate, fmtDay, fmtTime, hstMidnight } from '../lib/time.ts';
 import ScrubChart, { nearestIndex } from './ScrubChart.tsx';
 import { ConditionDial, HeroImage, RatingChip, Source, WindArrow, WindBadge, windColor, windLabel } from './bits.tsx';
+import LiveCam from './LiveCam.tsx';
 import { nwsNowIndex } from './SpotList.tsx';
 
 const DAY = 86400_000;
@@ -168,6 +169,8 @@ export default function SpotDetail({ spot, refreshKey }: { spot: Spot; refreshKe
         </div>
         <div className="hint">👆 Drag any graph below — everything on this page follows the time you pick.</div>
       </section>
+
+      {spot.cam && <LiveCam key={spot.id} cam={spot.cam} spotName={spot.name} />}
 
       <div className="daystrip" role="tablist" aria-label="Pick a day">
         {days.map((d, i) =>
